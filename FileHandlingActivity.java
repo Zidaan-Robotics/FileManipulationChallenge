@@ -54,6 +54,9 @@ public class FileHandlingActivity {
             }
             System.out.println(logStr);
 
+            // e. Create backup directory
+            File backup = new File(directory, "Backup");
+            backup.mkdir();
 
         } catch (IOException e) {
             System.out.println("gng u a bum for that");
@@ -61,7 +64,7 @@ public class FileHandlingActivity {
 
 
 
-        // e. Create backup directory
+        
 
         // f. Copy contents to backup file
 
