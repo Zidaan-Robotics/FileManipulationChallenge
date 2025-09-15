@@ -9,9 +9,12 @@ public class FileHandlingActivity {
         directory.mkdir();
 
         // b. Create three text files
-
+        // "notes.txt, data.txt, log.txt"
+        File notes = new File(directory, "notes.txt");
+        File data = new File(directory, "data.txt");
+        File log = new File(directory, "log.txt");
         // c. Write messages to files
-
+        
         // d. Read and display file contents
 
         // e. Create backup directory
