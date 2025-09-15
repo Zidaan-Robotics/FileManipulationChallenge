@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -16,8 +17,9 @@ public class FileHandlingActivity {
         File notes = new File(directory, "notes.txt");
         File data = new File(directory, "data.txt");
         File log = new File(directory, "log.txt");
-        // c. Write messages to files
+
         try {
+            // c. Write messages to files
             FileWriter notesWriter = new FileWriter(notes);
             notesWriter
                     .write("These are my class notes for compsci. As u can see, they are empty.");
@@ -28,12 +30,36 @@ public class FileHandlingActivity {
             notesWriter.close();
             dataWriter.close();
             logWriter.close();
+
+            // d. Read and display file contents
+
+            FileReader notesReader = new FileReader(notes);
+            String notesStr = "";
+            while (notesReader.ready()) {
+                notesStr += (char) notesReader.read();
+            }
+            System.out.println(notesStr);
+
+            FileReader dataReader = new FileReader(data);
+            String dataStr = "";
+            while (dataReader.ready()) {
+                dataStr += (char) dataReader.read();
+            }
+            System.out.println(dataStr);
+
+            FileReader logReader = new FileReader(log);
+            String logStr = "";
+            while (logReader.ready()) {
+                logStr += (char) logReader.read();
+            }
+            System.out.println(logStr);
+
+
         } catch (IOException e) {
             System.out.println("gng u a bum for that");
         }
 
 
-        // d. Read and display file contents
 
         // e. Create backup directory
 
