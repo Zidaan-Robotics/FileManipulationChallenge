@@ -58,15 +58,26 @@ public class FileHandlingActivity {
             File backup = new File(directory, "Backup");
             backup.mkdir();
 
+            // f. Copy contents to backup file
+            File newNotes = new File(backup, "notes.txt");
+            File newData = new File(backup, "data.txt");
+            File newLog = new File(backup, "log.txt");
+            FileWriter notesWriter2 = new FileWriter(newNotes);
+            notesWriter2.write(notesStr);
+            FileWriter dataWriter2 = new FileWriter(newData);
+            dataWriter2.write(dataStr);
+            FileWriter logWriter2 = new FileWriter(newLog);
+            logWriter2.write(logStr);
+            notesWriter2.close();
+            dataWriter2.close();
+            logWriter2.close();
+
+
         } catch (IOException e) {
             System.out.println("gng u a bum for that");
         }
 
 
-
-        
-
-        // f. Copy contents to backup file
 
         // g. List all files in both directories
     }
