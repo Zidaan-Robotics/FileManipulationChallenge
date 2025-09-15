@@ -72,6 +72,15 @@ public class FileHandlingActivity {
             dataWriter2.close();
             logWriter2.close();
 
+            // g. List all files in both directories
+            File[] files1 = directory.listFiles();
+            File[] files2 = backup.listFiles();
+            for (int i = 0; i < files1.length; i++) {
+                System.out.println(files1[i]);
+            }
+            for (int i = 0; i < files2.length; i++) {
+                System.out.println(files2[i]);
+            }
 
         } catch (IOException e) {
             System.out.println("gng u a bum for that");
@@ -79,6 +88,5 @@ public class FileHandlingActivity {
 
 
 
-        // g. List all files in both directories
     }
 }
